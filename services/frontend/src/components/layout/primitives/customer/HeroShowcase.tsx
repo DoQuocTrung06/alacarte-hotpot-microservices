@@ -68,7 +68,7 @@ export function HeroShowcase({
     "absolute inset-0 bg-gradient-to-t from-black/90 via-black/55 " +
     "to-black/25 z-10 pointer-events-none";
   const bgImgStyle = {
-    backgroundImage: `url(${currentSlide.imageUrl})`,
+    backgroundImage: `url("${currentSlide.imageUrl}")`,
     backgroundPosition: "center",
     backgroundSize: "cover",
   };
