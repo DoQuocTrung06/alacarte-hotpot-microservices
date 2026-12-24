@@ -278,7 +278,7 @@ function HomePage(): React.JSX.Element {
                             <img
                               src={dish.imageUrl}
                               alt={dish.name}
-                              className="aspect-[16/10] w-full rounded-lg object-contain"
+                              className="aspect-[16/10] w-full rounded-lg object-cover"
                             />
                           ) : null}
                           <InlineRow justify="between">

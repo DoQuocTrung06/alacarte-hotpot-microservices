@@ -42,6 +42,7 @@ def init_database() -> None:
     from app.models.ingredient_price_history import (  # noqa: F401, PLC0415
         IngredientPriceHistory,
     )
+    from app.models.kds_shift_prep import KdsShiftPrep  # noqa: F401, PLC0415
     from app.models.label_template_config import LabelTemplateConfig  # noqa: F401, PLC0415
     from app.models.prep_template import PrepTemplate  # noqa: F401, PLC0415
     from app.models.processed_event import ProcessedEvent  # noqa: F401, PLC0415

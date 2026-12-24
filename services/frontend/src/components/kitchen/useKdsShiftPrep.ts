@@ -3,7 +3,13 @@
  * BOM deduction hook (no inventory DB mutations during shift).
  */
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
+
+import {
+  deleteKdsShiftPrep,
+  fetchKdsShiftPrep,
+  saveKdsShiftPrep,
+} from "@/src/services/api/kdsShiftPrepApi";
 
 import type {
   Ingredient,
@@ -381,6 +387,30 @@ export function useKdsShiftPrep(
       ? sessionState.data
       : loadShiftPrepSession(branchId);
 
+  useEffect(() => {
+    if (!branchId || typeof window === "undefined") {
+      return;
+    }
+    let cancelled = false;
+    void fetchKdsShiftPrep(branchId, getTodayYmd()).then((remote) => {
+      if (cancelled || !remote) {
+        return;
+      }
+      try {
+        window.localStorage.setItem(
+          buildStorageKey(branchId),
+          JSON.stringify(remote),
+        );
+      } catch {
+        // Ignore storage write errors
+      }
+      setSessionState({ branchId, data: remote });
+    });
+    return () => {
+      cancelled = true;
+    };
+  }, [branchId]);
+
   const status = computeKdsTempMemoryStatus(session, menuItems, branchOrders);
 
   /** Builds fresh BOM-based prep drafts synced with latest warehouse stock. */
@@ -409,6 +439,7 @@ export function useKdsShiftPrep(
       );
     }
     setSessionState({ branchId, data: nextSession });
+    void saveKdsShiftPrep(nextSession);
   }
 
   /** Clears KDS temporary memory for the current shift. */
@@ -417,6 +448,7 @@ export function useKdsShiftPrep(
       window.localStorage.removeItem(buildStorageKey(branchId));
     }
     setSessionState({ branchId, data: null });
+    void deleteKdsShiftPrep(branchId, getTodayYmd());
   }
 
   return {

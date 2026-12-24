@@ -9,6 +9,7 @@ from app.controllers import (
     availability,
     hold,
     ingredient,
+    kds_shift_prep,
     purchase_order,
     recipe,
     shelf_life,
@@ -51,6 +52,7 @@ routers = [
     create_router(traceability.TraceabilityController),
     create_router(traceability.StockByLotController),
     create_router(availability.AvailabilityController),
+    create_router(kds_shift_prep.KdsShiftPrepController),
 ]
 
 app = create_app(
