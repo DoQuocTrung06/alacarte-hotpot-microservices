@@ -439,9 +439,7 @@ def test_three_step_kds_replenishment_handshake(
         headers={"Cookie": "access_token=kds_b1"},
     )
     assert refreshed_before.status_code == 200
-    dish1_before = next(
-        row for row in refreshed_before.json() if row["menu_item_id"] == "dish-1"
-    )
+    dish1_before = next(row for row in refreshed_before.json() if row["menu_item_id"] == "dish-1")
     assert dish1_before["max_servings"] == 4
     assert dish1_before["is_available"] is True
     assert dish1_before["needs_replenishment"] is False
@@ -541,9 +539,7 @@ def test_three_step_kds_replenishment_handshake(
         headers={"Cookie": "access_token=kds_b1"},
     )
     assert avail_restored.status_code == 200
-    dish1_restored = next(
-        row for row in avail_restored.json() if row["menu_item_id"] == "dish-1"
-    )
+    dish1_restored = next(row for row in avail_restored.json() if row["menu_item_id"] == "dish-1")
     assert dish1_restored["max_servings"] == 1
     assert dish1_restored["is_available"] is True
 
@@ -705,9 +701,7 @@ def test_ingredient_sku_auto_save_and_multi_supplier_skus(
     # GET /api/v1/suppliers/skus returns both supplier SKUs for the single ingredient
     all_skus = client.get("/api/v1/suppliers/skus", headers=hdr)
     assert all_skus.status_code == 200
-    mapped_for_custom = [
-        row for row in all_skus.json() if row["ingredient_id"] == custom_id
-    ]
+    mapped_for_custom = [row for row in all_skus.json() if row["ingredient_id"] == custom_id]
     assert {row["supplier_sku"] for row in mapped_for_custom} == {
         "NCC1-TRUFFLE",
         "NCC2-TRF-99",
@@ -863,7 +857,7 @@ def test_tc053_issue_zone_and_receipt_main_guard(
     db_session: Session,
     seeded_inv: dict[str, str],
 ) -> None:
-    """TC-053: stock-issues always target ZONE (422 on MAIN); receipts always target MAIN (403 KDS)."""
+    """TC-053: stock-issues target ZONE (422 on MAIN); receipts target MAIN (403 KDS)."""
     b1 = seeded_inv["branch_1_id"]
     beef_id = seeded_inv["beef_id"]
     main_wh = (

@@ -5,9 +5,10 @@ from contextlib import contextmanager
 from typing import cast
 
 import pytest
-from shared.database import _SCHEMA_INIT_LOCK_KEY, init_db
 from sqlalchemy import Column, Engine, Integer, MetaData, Table, create_engine, inspect
 from sqlalchemy.pool import StaticPool
+
+from shared.database import _SCHEMA_INIT_LOCK_KEY, init_db
 
 pytestmark = pytest.mark.unit
 

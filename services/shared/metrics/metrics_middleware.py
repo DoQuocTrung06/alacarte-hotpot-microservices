@@ -3,12 +3,13 @@
 import time
 from collections.abc import Awaitable, Callable
 
-from shared.metrics.context import metrics_context
-from shared.metrics.metrics_bundle import MetricsBundle
 from starlette.middleware.base import BaseHTTPMiddleware
 from starlette.requests import Request
 from starlette.responses import Response
 from starlette.types import ASGIApp
+
+from shared.metrics.context import metrics_context
+from shared.metrics.metrics_bundle import MetricsBundle
 
 
 def _resolve_route_template(request: Request) -> str:

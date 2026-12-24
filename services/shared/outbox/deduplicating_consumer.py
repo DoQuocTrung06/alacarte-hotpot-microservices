@@ -2,13 +2,14 @@
 
 from contextlib import nullcontext
 
+from sqlalchemy.orm import Session
+
 from shared.events.envelope import EventEnvelope
 from shared.metrics.context import metrics_context
 from shared.metrics.metrics_bundle import MetricsBundle
 from shared.outbox.consumer import EventConsumer
 from shared.outbox.processed_event import ProcessedEvent
 from shared.outbox.processed_event_mixin import ProcessedEventMixin
-from sqlalchemy.orm import Session
 
 
 class DeduplicatingConsumer:

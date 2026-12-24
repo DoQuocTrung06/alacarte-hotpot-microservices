@@ -177,7 +177,9 @@ class StocktakeController:
         warehouse = self.warehouse_service.get_by_id(existing.warehouse_id)
         if warehouse is not None:
             self.auth.enforce_branch_scope(claims, warehouse.branch_id)
-        return StocktakeResponse.model_validate(self.service.record_counts(stocktake_id, body, counted_by=claims.sub))
+        return StocktakeResponse.model_validate(
+            self.service.record_counts(stocktake_id, body, counted_by=claims.sub)
+        )
 
     @post(
         "/{stocktake_id}/close",

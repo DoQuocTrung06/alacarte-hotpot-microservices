@@ -5,6 +5,7 @@ from decimal import Decimal
 
 from pydantic import BaseModel, ConfigDict, Field
 
+
 class IngredientCreateRequest(BaseModel):
     """Payload to create an ingredient with optional initial stock for a branch."""
 

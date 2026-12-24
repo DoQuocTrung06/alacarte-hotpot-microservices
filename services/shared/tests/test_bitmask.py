@@ -1,6 +1,7 @@
 """Unit tests for 16-bit RBAC bitmask constants and UserClaims validation."""
 
 import pytest
+
 from shared.security.bitmask import (
     INVENTORY_MAN,
     INVENTORY_PRICE_WRITE,

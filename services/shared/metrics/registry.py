@@ -1,6 +1,7 @@
 """Prometheus metrics factory helpers."""
 
 from prometheus_client import CollectorRegistry
+
 from shared.metrics.metrics_bundle import MetricsBundle
 from shared.metrics.metrics_middleware import MetricsMiddleware
 

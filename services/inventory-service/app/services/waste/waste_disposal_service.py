@@ -9,7 +9,6 @@ from app.models.ingredient import Ingredient
 from app.models.stock import Stock
 from app.models.stock_ledger import StockLedger
 from app.models.stock_ledger_type import StockLedgerType
-from app.models.warehouse import Warehouse
 from app.models.waste_disposal import WasteDisposal
 from app.schemas.waste.waste_disposal_create_request import WasteDisposalCreateRequest
 from app.services.warehouse.warehouse_service import WarehouseService
@@ -77,12 +76,17 @@ class WasteDisposalService:
         stock.version += 1
 
         # Find supplier_sku and supplier_item_name from latest INBOUND ledger entry
-        source_ledger = self.db.query(StockLedger).filter(
-            StockLedger.warehouse_id == warehouse.id,
-            StockLedger.ingredient_id == ingredient.id,
-            StockLedger.change_type == StockLedgerType.INBOUND,
-            StockLedger.is_deleted.is_(False),
-        ).order_by(StockLedger.created_at.desc()).first()
+        source_ledger = (
+            self.db.query(StockLedger)
+            .filter(
+                StockLedger.warehouse_id == warehouse.id,
+                StockLedger.ingredient_id == ingredient.id,
+                StockLedger.change_type == StockLedgerType.INBOUND,
+                StockLedger.is_deleted.is_(False),
+            )
+            .order_by(StockLedger.created_at.desc())
+            .first()
+        )
 
         supplier_sku = source_ledger.supplier_sku if source_ledger else None
         supplier_item_name = source_ledger.supplier_item_name if source_ledger else None

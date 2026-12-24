@@ -6,6 +6,10 @@ from uuid import uuid4
 
 import pytest
 from prometheus_client import Counter, Gauge, Histogram
+from sqlalchemy import create_engine
+from sqlalchemy.orm import Session, sessionmaker
+from sqlalchemy.pool import StaticPool
+
 from shared.events.envelope import EventEnvelope
 from shared.metrics.metrics_bundle import MetricsBundle
 from shared.outbox.consumer import EventConsumer
@@ -15,9 +19,6 @@ from shared.outbox.models import SharedBase
 from shared.outbox.outbox_publisher import OutboxPublisher
 from shared.outbox.outbox_relay import OutboxRelay
 from shared.outbox.publisher import EventPublisher
-from sqlalchemy import create_engine
-from sqlalchemy.orm import Session, sessionmaker
-from sqlalchemy.pool import StaticPool
 
 pytestmark = pytest.mark.unit
 

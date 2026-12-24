@@ -2,10 +2,11 @@
 
 from uuid import UUID
 
+from sqlalchemy.orm import Session
+
 from shared.metrics.metrics_bundle import MetricsBundle
 from shared.outbox.event_outbox import EventOutbox
 from shared.outbox.outbox_mixin import EventOutboxMixin
-from sqlalchemy.orm import Session
 
 
 class OutboxPublisher:

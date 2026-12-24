@@ -156,10 +156,7 @@ def init_database() -> None:
                 )
             )
             conn.execute(
-                text(
-                    "ALTER TABLE stock_ledger "
-                    "ADD COLUMN IF NOT EXISTS supplier_sku VARCHAR(100);"
-                )
+                text("ALTER TABLE stock_ledger ADD COLUMN IF NOT EXISTS supplier_sku VARCHAR(100);")
             )
             conn.execute(
                 text(
@@ -179,9 +176,7 @@ def init_database() -> None:
                     "ADD COLUMN IF NOT EXISTS supplier_item_name VARCHAR(255);"
                 )
             )
-            conn.execute(
-                text("ALTER TABLE ingredients ADD COLUMN IF NOT EXISTS sku VARCHAR(64);")
-            )
+            conn.execute(text("ALTER TABLE ingredients ADD COLUMN IF NOT EXISTS sku VARCHAR(64);"))
             conn.execute(
                 text(
                     "UPDATE ingredients "

@@ -194,11 +194,7 @@ class ShelfLifeService:
             )
             if tpl is not None:
                 return f"{tpl.name} ({tpl.code})" if tpl.code else tpl.name
-        ing = (
-            self.db.query(Ingredient)
-            .filter(Ingredient.id == label.ingredient_id)
-            .first()
-        )
+        ing = self.db.query(Ingredient).filter(Ingredient.id == label.ingredient_id).first()
         if ing is not None:
             return f"{ing.name} ({ing.sku})" if ing.sku else ing.name
         return None

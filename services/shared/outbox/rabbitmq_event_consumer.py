@@ -5,13 +5,14 @@ from contextlib import nullcontext
 
 import aio_pika
 from aio_pika.abc import AbstractChannel, AbstractQueue, AbstractRobustConnection
+from sqlalchemy.orm import Session, sessionmaker
+
 from shared.events.envelope import EventEnvelope
 from shared.metrics.context import metrics_context
 from shared.metrics.metrics_bundle import MetricsBundle
 from shared.outbox.consumer import EventConsumer
 from shared.outbox.deduplicating_consumer import DeduplicatingConsumer
 from shared.outbox.processed_event import ProcessedEvent
-from sqlalchemy.orm import Session, sessionmaker
 
 
 class RabbitMQEventConsumer:

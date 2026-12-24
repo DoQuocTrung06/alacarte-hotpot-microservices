@@ -3,6 +3,7 @@
 from collections.abc import Sequence
 
 from fastapi import HTTPException, Request, status
+
 from shared.auth_error_codes import AuthErrorCodes
 from shared.clients.user_auth_client import UserAuthClient
 from shared.security.bitmask import has_any_permission, has_permission

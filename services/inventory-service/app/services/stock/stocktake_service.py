@@ -1,6 +1,6 @@
 """StocktakeService implementing UC-023 snapshot, count, and two-stream end-of-day close."""
 
-from datetime import UTC, date, datetime, timedelta
+from datetime import UTC, date, datetime
 from decimal import Decimal
 
 from fastapi import HTTPException, status
@@ -482,9 +482,7 @@ class StocktakeService:
         window_start = _normalize_utc(last_reset.reset_at) if last_reset else month_start
 
         waste_rows = (
-            self.db.query(WasteDisposal)
-            .filter(WasteDisposal.warehouse_id.in_(wh_ids))
-            .all()
+            self.db.query(WasteDisposal).filter(WasteDisposal.warehouse_id.in_(wh_ids)).all()
         )
         waste_loss = Decimal("0.00")
         missing_cost_ing_ids = {
@@ -503,8 +501,10 @@ class StocktakeService:
             in_window = created > window_start if last_reset else created >= month_start
             if not in_window:
                 continue
-            row_val = w.loss_value if w.loss_value and w.loss_value > 0 else (
-                w.quantity * ing_costs.get(w.ingredient_id, Decimal("0"))
+            row_val = (
+                w.loss_value
+                if w.loss_value and w.loss_value > 0
+                else (w.quantity * ing_costs.get(w.ingredient_id, Decimal("0")))
             )
             waste_loss += Decimal(row_val)
 
@@ -696,12 +696,17 @@ class StocktakeService:
             stock.version += 1
 
             # Find supplier_sku and supplier_item_name from latest INBOUND ledger entry
-            source_ledger = self.db.query(StockLedger).filter(
-                StockLedger.warehouse_id == stock.warehouse_id,
-                StockLedger.ingredient_id == stock.ingredient_id,
-                StockLedger.change_type == StockLedgerType.INBOUND,
-                StockLedger.is_deleted.is_(False),
-            ).order_by(StockLedger.created_at.desc()).first()
+            source_ledger = (
+                self.db.query(StockLedger)
+                .filter(
+                    StockLedger.warehouse_id == stock.warehouse_id,
+                    StockLedger.ingredient_id == stock.ingredient_id,
+                    StockLedger.change_type == StockLedgerType.INBOUND,
+                    StockLedger.is_deleted.is_(False),
+                )
+                .order_by(StockLedger.created_at.desc())
+                .first()
+            )
 
             supplier_sku = source_ledger.supplier_sku if source_ledger else None
             supplier_item_name = source_ledger.supplier_item_name if source_ledger else None
@@ -757,12 +762,17 @@ class StocktakeService:
             stock.version += 1
 
             # Find supplier_sku and supplier_item_name from latest INBOUND ledger entry
-            source_ledger = self.db.query(StockLedger).filter(
-                StockLedger.warehouse_id == stock.warehouse_id,
-                StockLedger.ingredient_id == ing_id,
-                StockLedger.change_type == StockLedgerType.INBOUND,
-                StockLedger.is_deleted.is_(False),
-            ).order_by(StockLedger.created_at.desc()).first()
+            source_ledger = (
+                self.db.query(StockLedger)
+                .filter(
+                    StockLedger.warehouse_id == stock.warehouse_id,
+                    StockLedger.ingredient_id == ing_id,
+                    StockLedger.change_type == StockLedgerType.INBOUND,
+                    StockLedger.is_deleted.is_(False),
+                )
+                .order_by(StockLedger.created_at.desc())
+                .first()
+            )
 
             supplier_sku = source_ledger.supplier_sku if source_ledger else None
             supplier_item_name = source_ledger.supplier_item_name if source_ledger else None

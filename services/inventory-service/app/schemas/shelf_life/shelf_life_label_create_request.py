@@ -7,6 +7,7 @@ from pydantic import BaseModel, ConfigDict, Field
 
 from app.models.shelf_life_item_type import ShelfLifeItemType
 
+
 class ShelfLifeLabelCreateRequest(BaseModel):
     """Kitchen request to print a Date label for an opened package or prep batch."""
 

@@ -2,6 +2,7 @@
 
 from pydantic import BaseModel, ConfigDict, Field
 
+
 class ShelfLifeLabelDisposeRequest(BaseModel):
     """Approval payload for disposing an expired batch."""
 

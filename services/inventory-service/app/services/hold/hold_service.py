@@ -283,12 +283,17 @@ class HoldService:
                 stock.version += 1
 
                 # Find supplier_sku and supplier_item_name from latest INBOUND ledger entry
-                source_ledger = self.db.query(StockLedger).filter(
-                    StockLedger.warehouse_id == hold.warehouse_id,
-                    StockLedger.ingredient_id == hold.ingredient_id,
-                    StockLedger.change_type == StockLedgerType.INBOUND,
-                    StockLedger.is_deleted.is_(False),
-                ).order_by(StockLedger.created_at.desc()).first()
+                source_ledger = (
+                    self.db.query(StockLedger)
+                    .filter(
+                        StockLedger.warehouse_id == hold.warehouse_id,
+                        StockLedger.ingredient_id == hold.ingredient_id,
+                        StockLedger.change_type == StockLedgerType.INBOUND,
+                        StockLedger.is_deleted.is_(False),
+                    )
+                    .order_by(StockLedger.created_at.desc())
+                    .first()
+                )
 
                 supplier_sku = source_ledger.supplier_sku if source_ledger else None
                 supplier_item_name = source_ledger.supplier_item_name if source_ledger else None
@@ -409,7 +414,10 @@ class HoldService:
                 for hold in group_holds:
                     stock = self.db.query(Stock).filter(Stock.id == hold.stock_id).first()
                     if stock is not None:
-                        stock.reserved_quantity = max(Decimal("0"), stock.reserved_quantity - hold.quantity)
+                        stock.reserved_quantity = max(
+                            Decimal("0"),
+                            stock.reserved_quantity - hold.quantity,
+                        )
                     hold.status = HoldStatus.RELEASED
                     hold.released_at = now
                 released_count += 1

@@ -279,7 +279,8 @@ def test_uc023_stocktake_close_and_uc024_version_locked_adjustment(
         == 409
     )
 
-    # Hold 0.6kg beef (3 dishes, 1.5l broth <= 1.5l available in MAIN) -> adjusting below reserved raises 409
+    # Hold 0.6kg beef (3 dishes, 1.5l broth <= 1.5l available in MAIN);
+    # adjusting below reserved raises 409.
     assert (
         client.post(
             "/api/v1/holds",

@@ -4,6 +4,8 @@ import asyncio
 from collections.abc import AsyncIterator
 from contextlib import asynccontextmanager, nullcontext
 
+from sqlalchemy.orm import Session, sessionmaker
+
 from shared.metrics.context import metrics_context
 from shared.metrics.metrics_bundle import MetricsBundle
 from shared.outbox.consumer import EventConsumer
@@ -11,7 +13,6 @@ from shared.outbox.event_outbox import EventOutbox
 from shared.outbox.outbox_relay import OutboxRelay
 from shared.outbox.rabbitmq_event_consumer import RabbitMQEventConsumer
 from shared.outbox.rabbitmq_publisher import RabbitMQEventPublisher
-from sqlalchemy.orm import Session, sessionmaker
 
 
 class EventWorker:

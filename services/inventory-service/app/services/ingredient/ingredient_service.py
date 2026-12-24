@@ -52,9 +52,7 @@ class IngredientService:
             query = query.filter(Ingredient.category == category)
         if keyword:
             pattern = f"%{keyword}%"
-            query = query.filter(
-                or_(Ingredient.name.ilike(pattern), Ingredient.sku.ilike(pattern))
-            )
+            query = query.filter(or_(Ingredient.name.ilike(pattern), Ingredient.sku.ilike(pattern)))
         return query.order_by(Ingredient.name.asc()).all()
 
     def _resolve_unique_sku(
@@ -188,18 +186,17 @@ class IngredientService:
             ingredient.name = data.name
         if data.sku is not None:
             ingredient.sku = self._resolve_unique_sku(data.sku, exclude_id=ingredient.id)
-        if data.category is not None:
-            ingredient.category = data.category
-        if data.unit is not None:
-            ingredient.unit = data.unit
-        if data.min_threshold is not None:
-            ingredient.min_threshold = data.min_threshold
-        if data.opened_shelf_life_hours is not None:
-            ingredient.opened_shelf_life_hours = data.opened_shelf_life_hours
-        if data.supplier_ref is not None:
-            ingredient.supplier_ref = data.supplier_ref
-        if data.is_active is not None:
-            ingredient.is_active = data.is_active
+        for field in (
+            "category",
+            "unit",
+            "min_threshold",
+            "opened_shelf_life_hours",
+            "supplier_ref",
+            "is_active",
+        ):
+            val = getattr(data, field)
+            if val is not None:
+                setattr(ingredient, field, val)
         self.db.commit()
         self.db.refresh(ingredient)
         return ingredient

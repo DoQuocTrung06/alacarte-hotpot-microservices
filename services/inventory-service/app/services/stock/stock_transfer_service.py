@@ -24,6 +24,7 @@ from app.schemas.stock.stock_transfer_response import (
     StockTransferLineResponse,
     StockTransferResponse,
 )
+from app.services.availability.availability_service import AvailabilityService
 
 
 class StockTransferService:
@@ -119,9 +120,7 @@ class StockTransferService:
                     )
                 )
             ).scalar_one_or_none()
-            available = (
-                stock.quantity_on_hand - stock.reserved_quantity if stock else Decimal("0")
-            )
+            available = stock.quantity_on_hand - stock.reserved_quantity if stock else Decimal("0")
             if not stock or available < line.requested_qty:
                 raise ValueError(
                     f"Insufficient stock for ingredient {line.ingredient_id} "
@@ -138,38 +137,46 @@ class StockTransferService:
     ) -> tuple[str | None, str | None]:
         """Resolve supplier SKU lineage from transfer-out or latest source inbound ledger."""
         if transfer_id is not None:
-            out_ledger = self.session.execute(
-                select(StockLedger)
-                .where(
-                    and_(
-                        StockLedger.reference_type == "STOCK_TRANSFER",
-                        StockLedger.reference_id == transfer_id,
-                        StockLedger.ingredient_id == ingredient_id,
-                        StockLedger.change_type == StockLedgerType.TRANSFER_OUT,
-                        StockLedger.is_deleted.is_(False),
+            out_ledger = (
+                self.session.execute(
+                    select(StockLedger)
+                    .where(
+                        and_(
+                            StockLedger.reference_type == "STOCK_TRANSFER",
+                            StockLedger.reference_id == transfer_id,
+                            StockLedger.ingredient_id == ingredient_id,
+                            StockLedger.change_type == StockLedgerType.TRANSFER_OUT,
+                            StockLedger.is_deleted.is_(False),
+                        )
                     )
+                    .order_by(StockLedger.created_at.desc())
+                    .limit(1)
                 )
-                .order_by(StockLedger.created_at.desc())
-                .limit(1)
-            ).scalars().first()
+                .scalars()
+                .first()
+            )
             if out_ledger is not None and (
                 out_ledger.supplier_sku is not None or out_ledger.supplier_item_name is not None
             ):
                 return out_ledger.supplier_sku, out_ledger.supplier_item_name
 
-        source_ledger = self.session.execute(
-            select(StockLedger)
-            .where(
-                and_(
-                    StockLedger.warehouse_id == warehouse_id,
-                    StockLedger.ingredient_id == ingredient_id,
-                    StockLedger.change_type == StockLedgerType.INBOUND,
-                    StockLedger.is_deleted.is_(False),
+        source_ledger = (
+            self.session.execute(
+                select(StockLedger)
+                .where(
+                    and_(
+                        StockLedger.warehouse_id == warehouse_id,
+                        StockLedger.ingredient_id == ingredient_id,
+                        StockLedger.change_type == StockLedgerType.INBOUND,
+                        StockLedger.is_deleted.is_(False),
+                    )
                 )
+                .order_by(StockLedger.created_at.desc())
+                .limit(1)
             )
-            .order_by(StockLedger.created_at.desc())
-            .limit(1)
-        ).scalars().first()
+            .scalars()
+            .first()
+        )
         if source_ledger is None:
             return None, None
         return source_ledger.supplier_sku, source_ledger.supplier_item_name
@@ -311,8 +318,6 @@ class StockTransferService:
 
         dest_warehouse = self.session.get(Warehouse, transfer.dest_warehouse_id)
         if dest_warehouse is not None:
-            from app.services.availability.availability_service import AvailabilityService
-
             AvailabilityService(self.session).refresh_branch(dest_warehouse.branch_id)
         return response
 
@@ -339,9 +344,6 @@ class StockTransferService:
         self.session.commit()
         self.session.refresh(transfer)
         response = self._to_response(transfer)
-
-        from app.services.availability.availability_service import AvailabilityService
-
         updated_rows, _ = AvailabilityService(self.session).refresh_branch(dest_warehouse.branch_id)
         return response, updated_rows
 
@@ -375,8 +377,6 @@ class StockTransferService:
 
         dest_warehouse = self.session.get(Warehouse, transfer.dest_warehouse_id)
         if dest_warehouse is not None:
-            from app.services.availability.availability_service import AvailabilityService
-
             AvailabilityService(self.session).refresh_branch(dest_warehouse.branch_id)
         return response
 

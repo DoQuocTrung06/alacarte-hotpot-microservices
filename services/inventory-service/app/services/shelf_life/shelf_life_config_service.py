@@ -202,9 +202,7 @@ class ShelfLifeConfigService:
         ing_by_id = (
             {
                 row.id: row
-                for row in self.db.query(Ingredient)
-                .filter(Ingredient.id.in_(ing_ids))
-                .all()
+                for row in self.db.query(Ingredient).filter(Ingredient.id.in_(ing_ids)).all()
             }
             if ing_ids
             else {}

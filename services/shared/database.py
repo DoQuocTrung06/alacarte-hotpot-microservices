@@ -2,11 +2,12 @@
 
 from collections.abc import Callable, Generator
 
-from shared.database_settings import DatabaseSettingsProtocol
 from sqlalchemy import Engine, StaticPool, create_engine, text
 from sqlalchemy.orm import DeclarativeBase, Session, sessionmaker
 from sqlalchemy.pool import Pool
 from sqlalchemy.sql.schema import MetaData
+
+from shared.database_settings import DatabaseSettingsProtocol
 
 
 def create_engine_from_settings(

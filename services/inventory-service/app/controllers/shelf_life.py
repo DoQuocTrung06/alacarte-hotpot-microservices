@@ -128,9 +128,7 @@ class ShelfLifeController:
         """Create an ACTIVE Date label computing min(primary, secondary) expiry (KDS)."""
         claims = await self.auth.require_any_permission(request, [ORDER_PROCESS, INVENTORY_MAN])
         self.auth.enforce_branch_scope(claims, body.branch_id)
-        return self.service.serialize_label(
-            self.service.create_label(body, printed_by=claims.sub)
-        )
+        return self.service.serialize_label(self.service.create_label(body, printed_by=claims.sub))
 
     @post(
         "/labels/{label_id}/report-disposal",

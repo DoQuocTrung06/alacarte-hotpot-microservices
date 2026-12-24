@@ -7,10 +7,11 @@ import pytest
 from fastapi import APIRouter, HTTPException, status
 from fastapi.testclient import TestClient
 from pydantic import BaseModel
-from shared.app_factory import DEFAULT_CORS_ORIGINS, create_app, parse_cors_origins
-from shared.database import Base, create_engine_from_settings, create_get_db, create_session_factory
 from sqlalchemy import Engine, StaticPool
 from sqlalchemy.exc import IntegrityError
+
+from shared.app_factory import DEFAULT_CORS_ORIGINS, create_app, parse_cors_origins
+from shared.database import Base, create_engine_from_settings, create_get_db, create_session_factory
 
 pytestmark = pytest.mark.unit
 

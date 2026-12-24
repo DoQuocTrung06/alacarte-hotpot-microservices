@@ -28,9 +28,7 @@ class KdsShiftPrepService:
 
     def upsert_session(self, payload: KdsShiftPrepUpsertRequest) -> KdsShiftPrep:
         """Create or replace the KDS shift-prep snapshot without altering stock tables."""
-        serialized_items: list[dict[str, object]] = [
-            item.model_dump() for item in payload.items
-        ]
+        serialized_items: list[dict[str, object]] = [item.model_dump() for item in payload.items]
         existing = self.get_session(payload.branch_id, payload.shift_date)
         if existing is not None:
             existing.prepared_at = payload.prepared_at
