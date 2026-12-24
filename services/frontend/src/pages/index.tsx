@@ -31,19 +31,7 @@ import { useRestaurant } from "@/src/context/RestaurantContext";
 import { PERMISSIONS, type PortalConfig } from "@/src/types/restaurant";
 import { formatVnd, hasBitPermission } from "@/src/utils/formatters";
 
-const DEFAULT_HERO_BANNER_URL =
-  "data:image/svg+xml;charset=utf-8," +
-  encodeURIComponent(
-    "<svg xmlns='http://www.w3.org/2000/svg' width='1400' height='520' viewBox='0 0 1400 520'>" +
-      "<defs><linearGradient id='bg' x1='0' y1='0' x2='1' y2='1'>" +
-      "<stop offset='0%' stop-color='#7f1d1d'/><stop offset='55%' stop-color='#b91c1c'/>" +
-      "<stop offset='100%' stop-color='#ea580c'/></linearGradient></defs>" +
-      "<rect width='1400' height='520' fill='url(#bg)'/>" +
-      "<circle cx='1120' cy='260' r='175' fill='rgba(255,255,255,0.12)'/>" +
-      "<circle cx='1120' cy='260' r='130' fill='rgba(255,255,255,0.18)'/>" +
-      "<circle cx='1120' cy='260' r='88' fill='rgba(255,255,255,0.22)'/>" +
-      "</svg>",
-  );
+const DEFAULT_HERO_BANNER_URL = "/hero-hotpot-1.jpg";
 
 const DEFAULT_PORTAL_CONFIG: PortalConfig = {
   slides: [
@@ -54,6 +42,22 @@ const DEFAULT_PORTAL_CONFIG: PortalConfig = {
         "rau nấm sạch mỗi ngày. Gọi món tại bàn tức thì qua mã QR.",
       badgeText: "Ưu đãi độc quyền hôm nay",
       imageUrl: DEFAULT_HERO_BANNER_URL,
+    },
+    {
+      title: "Hương Vị Đậm Đà",
+      subtitle:
+        "Nước dùng ninh hầm nhiều giờ hòa quyện cùng bắp ngọt, nấm tươi " +
+        "và gia vị đặc trưng — gắn kết mọi bữa ăn.",
+      badgeText: "Trải nghiệm đặc biệt",
+      imageUrl: "/hero-hotpot-2.jpg",
+    },
+    {
+      title: "Nguyên Liệu Tươi Sạch",
+      subtitle:
+        "Thịt bò cắt lát, nấm và rau xanh chọn lọc kỹ lưỡng, kiểm soát " +
+        "hạn sử dụng chặt chẽ mỗi ngày.",
+      badgeText: "Tươi ngon mỗi ngày",
+      imageUrl: "/hero-hotpot-3.jpg",
     },
   ],
   announcementActive: false,
