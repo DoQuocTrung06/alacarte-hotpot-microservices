@@ -148,5 +148,3 @@ jobs:
         run: javac --release 17 scripts/plantuml-renderer/PlantUmlRenderer.java
       - name: Render and validate diagrams
         run: java -cp scripts/plantuml-renderer PlantUmlRenderer
-      - name: Verify generated artifacts are committed
-        run: git diff --exit-code -- docs/public

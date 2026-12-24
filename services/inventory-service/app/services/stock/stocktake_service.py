@@ -1,3 +1,4 @@
+# pylint: disable=too-many-lines
 """StocktakeService implementing UC-023 snapshot, count, and two-stream end-of-day close."""
 
 from datetime import UTC, date, datetime

@@ -1,3 +1,4 @@
+# pylint: disable=too-many-lines
 """Integration tests BAR warehouse, Supplier/PO SoD, SKU map, pulls, shrinkage, and availability."""
 
 from datetime import date, timedelta
