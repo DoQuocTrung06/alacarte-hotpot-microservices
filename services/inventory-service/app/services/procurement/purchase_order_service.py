@@ -16,6 +16,7 @@ from app.models.supplier_ingredient_sku import SupplierIngredientSku
 from app.schemas.procurement.purchase_order_create_request import (
     PurchaseOrderCreateRequest,
 )
+from app.schemas.procurement.purchase_order_line_input import PurchaseOrderLineInput
 from app.schemas.procurement.purchase_order_line_response import (
     PurchaseOrderLineResponse,
 )
@@ -225,7 +226,7 @@ class PurchaseOrderService:
                 detail={"code": "SUPPLIER_INACTIVE", "message": "Supplier is inactive"},
             )
         warehouse = self.warehouse_service.get_default_for_branch(data.branch_id)
-        resolved_lines: list[tuple[str, object, str | None, str | None]] = []
+        resolved_lines: list[tuple[str, PurchaseOrderLineInput, str | None, str | None]] = []
         for line in data.lines:
             target_ing_id = line.ingredient_id
             if target_ing_id is not None:
@@ -284,7 +285,7 @@ class PurchaseOrderService:
         self.db.add(po)
         self.db.flush()
 
-        for idx, (resolved_ing_id, line, resolved_sku, resolved_item_name) in enumerate(resolved_lines):
+        for resolved_ing_id, line, resolved_sku, resolved_item_name in resolved_lines:
             self.db.add(
                 PurchaseOrderLine(
                     purchase_order_id=po.id,

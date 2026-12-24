@@ -86,9 +86,9 @@ class RabbitMQEventConsumer:
                 self._channel = None
                 if attempt < max_attempts:
                     await asyncio.sleep(delay_seconds)
-        # last_error is guaranteed to be set because max_attempts >= 1
-        assert last_error is not None
-        raise last_error
+        if last_error is not None:
+            raise last_error
+        raise RuntimeError("RabbitMQ connection retry exhausted without capturing an error.")
 
     async def start_consuming(self) -> None:
         """Start consuming events from the queue, retrying until the broker is reachable."""

@@ -12,6 +12,7 @@ class KdsShiftPrepService:
     """CRUD service for branch-and-date scoped KDS temporary shift prep snapshots."""
 
     def __init__(self, db: Session) -> None:
+        """Initialize KdsShiftPrepService with SQLAlchemy session."""
         self.db = db
 
     def get_session(self, branch_id: str, shift_date: str) -> KdsShiftPrep | None:

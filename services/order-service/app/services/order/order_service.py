@@ -318,9 +318,9 @@ class OrderService:
             target.status = "DELIVERED"
         else:
             ready_targets = [it for it in items if it.is_ready and it.status != "DELIVERED"]
-            targets = ready_targets if ready_targets else [
-                it for it in items if it.status != "DELIVERED"
-            ]
+            targets = (
+                ready_targets if ready_targets else [it for it in items if it.status != "DELIVERED"]
+            )
             for item in targets:
                 item.is_ready = True
                 item.status = "DELIVERED"

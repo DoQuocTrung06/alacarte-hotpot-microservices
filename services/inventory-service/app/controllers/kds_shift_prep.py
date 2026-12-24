@@ -40,6 +40,7 @@ class KdsShiftPrepController:
         db: Session = Depends(get_db),
         auth_client: UserAuthClient = Depends(get_user_auth_client),
     ) -> None:
+        """Initialize KdsShiftPrepController with DB session and auth guard."""
         self.service = KdsShiftPrepService(db)
         self.auth = AuthGuard(auth_client)
 
